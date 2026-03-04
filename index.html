@@ -1,4 +1,4 @@
-<!doctype html>
+<!--<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,6 +8,32 @@
   </head>
   <body>
     <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>-->
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TaskMaster Pro</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>TaskMaster Pro</h1>
+
+      <form id="task-form">
+        <input
+          type="text"
+          id="task-input"
+          placeholder="Ajouter une tâche..."
+          required
+        />
+        <button type="submit">Ajouter</button>
+      </form>
+
+      <ul id="task-list"></ul>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
