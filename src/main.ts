@@ -35,8 +35,19 @@ const taskInput = document.querySelector<HTMLInputElement>("#task-input")!;
 const taskList = document.querySelector<HTMLUListElement>("#task-list")!;
 
 // 3. État initial (State)
-let tasks: Task[] = [];
+//let tasks: Task[] = [];
+// On essaie de récupérer les tâches stockées, sinon on part sur un tableau vide
+let tasks: Task[] = loadTasks();
 
+// On affiche chaque tâche chargée au démarrage
+tasks.forEach(renderTask);
+
+function loadTasks(): Task[] {
+  const taskJSON = localStorage.getItem("TASKS");
+  if (taskJSON === null) return []; // Rien en mémoire ? On renvoie un tableau vide
+  return JSON.parse(taskJSON); // Sinon on transforme le JSON en objets TS
+}
+//** */
 console.log("Structure TaskMaster Pro initialisée !");
 
 function renderTask(task: Task): void {
@@ -75,5 +86,11 @@ taskForm.addEventListener("submit", (e) => {
   // NOUVEAU : On affiche la tâche immédiatement
   renderTask(newTask);
 
+  saveTasks(); // <--- Sauv LocalStrg
+
   taskInput.value = "";
 });
+// La fonction de sauvegarde
+function saveTasks(): void {
+  localStorage.setItem("TASKS", JSON.stringify(tasks));
+}
