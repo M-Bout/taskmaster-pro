@@ -38,3 +38,42 @@ const taskList = document.querySelector<HTMLUListElement>("#task-list")!;
 let tasks: Task[] = [];
 
 console.log("Structure TaskMaster Pro initialisée !");
+
+function renderTask(task: Task): void {
+  // Création de l'élément de liste <li>
+  const li = document.createElement("li");
+
+  // Création d'une checkbox pour marquer comme fini
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = task.completed;
+
+  // Création du texte de la tâche
+  const textNode = document.createTextNode(task.text);
+
+  // On assemble le tout
+  li.append(checkbox, textNode);
+
+  // On l'ajoute à notre <ul> dans le HTML
+  taskList.append(li);
+}
+
+taskForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const taskText = taskInput.value.trim();
+  if (taskText === "") return;
+
+  const newTask: Task = {
+    id: crypto.randomUUID(),
+    text: taskText,
+    completed: false,
+  };
+
+  tasks.push(newTask);
+
+  // NOUVEAU : On affiche la tâche immédiatement
+  renderTask(newTask);
+
+  taskInput.value = "";
+});
